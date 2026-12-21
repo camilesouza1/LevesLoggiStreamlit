@@ -117,9 +117,6 @@ NOME = {"SACA": "Sacas", "GAYLORD": "Gaylords", "PALLET": "Pallets"}
 
 # Bases da aba "Auditoria G/P" (recebem só sacas): selo e card dos insumos que não se aplicam.
 _ROT_SO_SACAS = dp.rotulo_mes(dp.SO_SACAS_DESDE)
-_SELO_SO_SACAS_HTML = (
-    "<div class='pd-faixa azul'><b>Esta base recebe só sacas.</b> A partir de "
-    f"{_ROT_SO_SACAS}, gaylords e pallets não entram mais no saldo nem na cobrança.</div>")
 _CHIP_SO_SACAS = "<span class='chip-so-sacas' title='Base recebe só sacas (aba Auditoria G/P)'>Só sacas</span>"
 
 
@@ -1055,8 +1052,6 @@ def _devolucao_base() -> None:
                 + ("falta 1 dia útil" if dias == 1 else f"faltam {dias} dias úteis") + "</div>")
 
         tipos_base = dp.tipos_da_base(destino, mes)
-        if len(tipos_base) < len(TIPOS):
-            _md(_SELO_SO_SACAS_HTML)
         resumo = dp.resumo_devolucao(destino, mes).set_index("tipo")
         pend = dp.pending_mes_tipo(destino, mes)
         # Sem valores em R$ nesta tela: só quantidades (valores ficam em Pendências/Cobranças).
@@ -2403,8 +2398,6 @@ def _pendencias() -> None:
         faixa = ("azul", f"Devoluções de {comp_rot} aceitas até {prazo:%d/%m/%Y} — "
                          + ("falta 1 dia útil." if dias == 1 else f"faltam {dias} dias úteis."))
     _md(f"<div class='pd-faixa {faixa[0]}'>{_e(faixa[1])}</div>")
-    if minha is not None and len(dp.tipos_da_base(minha, mes)) < len(TIPOS):
-        _md(_SELO_SO_SACAS_HTML)
 
     # ---- Cards ----
     pend_itens = int(v["pend"].sum())
